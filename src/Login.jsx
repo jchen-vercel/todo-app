@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 
 function Login({ onLogin }) {
   const [isSignup, setIsSignup] = useState(false)
@@ -35,33 +36,91 @@ function Login({ onLogin }) {
   }
 
   return (
-    <div className="login-container">
-      <div className="login-box">
-        <h1>{isSignup ? 'Sign Up' : 'Login'}</h1>
+    <motion.div
+      className="login-container"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.4 }}
+    >
+      <motion.div
+        className="login-box"
+        initial={{ opacity: 0, y: 40, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: -30, scale: 0.95 }}
+        transition={{ duration: 0.5, ease: 'easeOut' }}
+      >
+        <AnimatePresence mode="wait">
+          <motion.h1
+            key={isSignup ? 'signup' : 'login'}
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 10 }}
+            transition={{ duration: 0.2 }}
+          >
+            {isSignup ? 'Sign Up' : 'Login'}
+          </motion.h1>
+        </AnimatePresence>
+
         <form onSubmit={handleSubmit}>
-          <input
+          <motion.input
             type="text"
             placeholder="Username"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.15 }}
           />
-          <input
+          <motion.input
             type="password"
             placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.25 }}
           />
-          {error && <p className="error">{error}</p>}
-          <button type="submit">{isSignup ? 'Sign Up' : 'Login'}</button>
+
+          <AnimatePresence>
+            {error && (
+              <motion.p
+                className="error"
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                {error}
+              </motion.p>
+            )}
+          </AnimatePresence>
+
+          <motion.button
+            type="submit"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.97 }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.35 }}
+          >
+            {isSignup ? 'Sign Up' : 'Login'}
+          </motion.button>
         </form>
-        <p className="toggle-text">
+
+        <motion.p
+          className="toggle-text"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.45 }}
+        >
           {isSignup ? 'Already have an account?' : "Don't have an account?"}{' '}
           <button type="button" className="toggle-btn" onClick={() => setIsSignup(!isSignup)}>
             {isSignup ? 'Login' : 'Sign Up'}
           </button>
-        </p>
-      </div>
-    </div>
+        </motion.p>
+      </motion.div>
+    </motion.div>
   )
 }
 
